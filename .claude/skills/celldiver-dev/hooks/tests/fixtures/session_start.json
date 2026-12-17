@@ -1,0 +1,7 @@
+{
+  "session_id": "hook-test",
+  "transcript_path": "/tmp/hook-test.jsonl",
+  "cwd": "__PROJECT__",
+  "hook_event_name": "SessionStart",
+  "source": "startup"
+}

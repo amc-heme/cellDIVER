@@ -155,3 +155,7 @@
 
 * Added a consolidated `testthat` suite — unit, module and browser tests — and
   a `Tests` GitHub Actions workflow that gates merges on it.
+
+* Added repository lint rules (`.lintr`, for lintr) and a Claude Code
+  developer plugin in `.claude/skills/celldiver-dev/` (see "Developing with
+  Claude Code" in the README). Neither is part of the installed package.

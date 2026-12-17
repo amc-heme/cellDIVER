@@ -1,0 +1,34 @@
+# lintr settings for cellDIVER (https://lintr.r-lib.org).
+#
+# Lint the lines you change: lintr::lint("R/<file>.R") in R, or
+# /celldiver-dev:verify in Claude Code. Section 2.7 of
+# .github/copilot-instructions.md explains these choices.
+#
+# Off because they conflict with the house formatting (hanging function
+# definitions with an indented closing `){`, aligned arguments, explicit
+# return() allowed): brace, indentation, paren_body, trailing_whitespace,
+# return.
+# Off pending a team decision: pipe_consistency (the code mixes |> and
+# %>%), commented_code.
+# Off because it reports false alarms unless the package is loaded with
+# devtools::load_all(): object_usage. /celldiver-dev:verify runs it after
+# loading the package.
+# Added: correctness checks that the defaults leave out (any_is_na,
+# class_equals, duplicate_argument, missing_argument, unreachable_code).
+linters: linters_with_defaults(
+    brace_linter = NULL,
+    indentation_linter = NULL,
+    paren_body_linter = NULL,
+    trailing_whitespace_linter = NULL,
+    return_linter = NULL,
+    pipe_consistency_linter = NULL,
+    commented_code_linter = NULL,
+    object_usage_linter = NULL,
+    line_length_linter = line_length_linter(80L),
+    any_is_na_linter = any_is_na_linter(),
+    class_equals_linter = class_equals_linter(),
+    duplicate_argument_linter = duplicate_argument_linter(),
+    missing_argument_linter = missing_argument_linter(),
+    unreachable_code_linter = unreachable_code_linter()
+  )
+encoding: "UTF-8"

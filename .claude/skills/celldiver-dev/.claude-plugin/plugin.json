@@ -1,0 +1,13 @@
+{
+  "name": "celldiver-dev",
+  "version": "0.1.0",
+  "description": "Development helpers for cellDIVER (R Shiny): Shiny module, UI asset, SCUBA data-access and package-hygiene guidance, a lint-and-test verify loop, test tiers, pre-PR checks, and hooks that protect roxygen-generated files and syntax-check edited R files.",
+  "author": {
+    "name": "cellDIVER developers",
+    "url": "https://github.com/amc-heme/cellDIVER"
+  },
+  "homepage": "https://github.com/amc-heme/cellDIVER/tree/main/.claude/skills/celldiver-dev",
+  "repository": "https://github.com/amc-heme/cellDIVER",
+  "license": "MIT",
+  "keywords": ["r", "shiny", "single-cell", "scuba", "testthat", "shinytest2", "lintr"]
+}

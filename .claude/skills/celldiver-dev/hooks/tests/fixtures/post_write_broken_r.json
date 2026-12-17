@@ -1,0 +1,16 @@
+{
+  "session_id": "hook-test",
+  "transcript_path": "/tmp/hook-test.jsonl",
+  "cwd": "__PROJECT__",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "__PROJECT__/R/broken.R",
+    "content": "broken_function <- function(x) {\n  x + \n"
+  },
+  "tool_response": {
+    "filePath": "__PROJECT__/R/broken.R",
+    "success": true
+  }
+}

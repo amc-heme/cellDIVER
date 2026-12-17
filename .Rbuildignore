@@ -6,3 +6,6 @@
 ^\.github$
 ^test-results$
 ^tests/testthat/apps/[^/]+/tests/artifacts$
+^\.claude$
+^CLAUDE\.md$
+^\.lintr$

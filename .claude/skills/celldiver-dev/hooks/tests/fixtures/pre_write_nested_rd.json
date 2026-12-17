@@ -1,0 +1,12 @@
+{
+  "session_id": "hook-test",
+  "transcript_path": "/tmp/hook-test.jsonl",
+  "cwd": "__PROJECT__",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "__PROJECT__/tests/testthat/fixtures/man/example.Rd",
+    "content": "\\name{example}\n"
+  }
+}
