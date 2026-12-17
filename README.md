@@ -159,6 +159,17 @@ secrets, a cross-repository PAT, or a self-hosted runner to execute untrusted PR
 code. If a dependency becomes private, arrange a safe dependency distribution
 before enabling the gate; missing dependency access must remain a failure.
 
+## Developing with Claude Code
+
+The repository includes `celldiver-dev`, a Claude Code plugin in
+[`.claude/skills/celldiver-dev/`](.claude/skills/celldiver-dev/README.md). It
+loads automatically when Claude Code starts from the repository root and the
+folder is trusted. It adds commands such as `/celldiver-dev:verify` (lint the
+changed lines and run the fast tests) and `/celldiver-dev:check` (pre-PR checks
+with CI's rules), review and testing agents, and guard hooks. The conventions
+shared by all AI tools are in `.github/copilot-instructions.md`, and the lint
+rules are in `.lintr` (run `lintr::lint("R/<file>.R")`).
+
 ## Docker Installation
 
 cellDIVER ships a self-contained Docker image (shiny-server) that serves a bundled demo dataset out of the box. The quickest way to run it is to pull the pre-built image from the GitHub Container Registry (GHCR):

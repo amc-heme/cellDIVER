@@ -1,0 +1,52 @@
+{
+  "description": "cellDIVER guardrails: block hand edits to roxygen-generated files, syntax-check edited R files, note R edits that have not passed /celldiver-dev:verify, and check the R environment at startup.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run_r_hook.sh\" hooks/guard_generated_files.R",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run_r_hook.sh\" hooks/check_edited_file.R",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_reminder.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run_r_hook.sh\" skills/doctor/scripts/environment_check.R --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

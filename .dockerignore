@@ -35,6 +35,11 @@ Rplots.pdf
 # workflow, not used by this image (which serves docker/shiny-server/ instead).
 connect
 
+# Developer tooling: Claude Code plugin and instructions, lint settings
+.claude
+CLAUDE.md
+.lintr
+
 # Editor / IDE / OS cruft
 *.Rproj
 .Rproj.user

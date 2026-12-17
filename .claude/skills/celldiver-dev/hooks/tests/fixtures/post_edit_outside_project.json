@@ -1,0 +1,17 @@
+{
+  "session_id": "hook-test",
+  "transcript_path": "/tmp/hook-test.jsonl",
+  "cwd": "__PROJECT__",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "__OUTSIDE__/scratch.R",
+    "old_string": "1",
+    "new_string": "2"
+  },
+  "tool_response": {
+    "filePath": "__OUTSIDE__/scratch.R",
+    "success": true
+  }
+}

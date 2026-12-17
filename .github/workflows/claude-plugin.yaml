@@ -1,0 +1,101 @@
+name: Claude plugin
+
+# Checks the Claude Code developer plugin in .claude/skills/celldiver-dev/ and
+# the files it depends on. Runs only when those files change. Not a required
+# check: the plugin is developer tooling and is excluded from the package
+# build (.Rbuildignore) and the Docker image (.dockerignore).
+on:
+  pull_request:
+    paths:
+      - ".claude/**"
+      - "CLAUDE.md"
+      - ".lintr"
+      - ".github/copilot-instructions.md"
+      - ".github/workflows/claude-plugin.yaml"
+  push:
+    branches: [main]
+    paths:
+      - ".claude/**"
+      - "CLAUDE.md"
+      - ".lintr"
+      - ".github/copilot-instructions.md"
+      - ".github/workflows/claude-plugin.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claude-plugin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin:
+    name: Plugin validation and hook tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Claude Code release used for validation. When the team upgrades, set
+      # it to the current `stable` tag shown by
+      # `npm view @anthropic-ai/claude-code dist-tags`.
+      CLAUDE_CODE_VERSION: "2.1.345"
+      # No telemetry, error reports or auto-updates from the CLI on CI.
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@d3c5be51b12e724e68f33216ca3c148b66d5f0b6 # v2.12.1
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      # The hooks read their input with jsonlite, and lintr reads .lintr.
+      # Neither loads cellDIVER, so its dependencies are not installed here.
+      - name: Install jsonlite and lintr
+        run: Rscript -e 'install.packages(c("jsonlite", "lintr"))'
+
+      # The runner's preinstalled Node.js meets Claude Code's requirement
+      # (Node 18 or later). Validation needs no login or API key.
+      - name: Install Claude Code
+        run: >-
+          npm install --global --no-fund --no-audit
+          "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      - name: Validate the plugin
+        run: claude plugin validate .claude/skills/celldiver-dev --strict
+
+      - name: Test the hooks
+        run: bash .claude/skills/celldiver-dev/hooks/tests/run_tests.sh
+
+      # .lintr is read by lintr in editors and by /celldiver-dev:verify. Fail
+      # if lintr can no longer load it, for example after a typo or when a
+      # lintr release renames a linter.
+      - name: Check that lintr loads .lintr
+        run: |
+          Rscript -e '
+            invisible(lintr::lint("R/cellDIVER-imports.R"))
+            cat("lintr", format(packageVersion("lintr")), "loaded .lintr\n")
+          '
+
+      # CLAUDE.md pulls in the shared conventions with "@<path>" lines. A
+      # missing target would silently drop those conventions for Claude.
+      - name: Check the files CLAUDE.md imports
+        run: |
+          targets="$(grep -oE '^@[^[:space:]]+' CLAUDE.md | cut -c2- || true)"
+          if [ -z "$targets" ]; then
+            echo "::error file=CLAUDE.md::CLAUDE.md has no @ import lines;" \
+              "it should import .github/copilot-instructions.md"
+            exit 1
+          fi
+          for target in $targets; do
+            if [ ! -f "$target" ]; then
+              echo "::error file=CLAUDE.md::CLAUDE.md imports $target," \
+                "which does not exist"
+              exit 1
+            fi
+            echo "CLAUDE.md imports $target"
+          done
